@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Premium Fonts: Outfit for UI, Playfair Display for quotes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="./style.css">
+  <title>Zen Dashboard Premium</title>
+</head>
+
+<body>
+  <!-- Live Bird Background -->
+  <canvas id="bird-canvas"></canvas>
+
+  <div class="app-container">
+
+    <!-- Sidebar -->
+    <nav class="sidebar glass">
+      <div class="logo">
+        <i class="ph ph-plant"></i>
+        <span>Zenith.</span>
+      </div>
+      <ul class="nav-links">
+        <li class="active"><a href="#"><i class="ph ph-squares-four"></i><span>Dashboard</span></a></li>
+        <li><a href="#"><i class="ph ph-check-circle"></i><span>Focus Mode</span></a></li>
+        <li><a href="#"><i class="ph ph-chart-line-up"></i><span>Insights</span></a></li>
+        <li><a href="#"><i class="ph ph-book-open-text"></i><span>Journal</span></a></li>
+        <li><a href="#"><i class="ph ph-gear-six"></i><span>Settings</span></a></li>
+      </ul>
+      <div class="user-profile">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=100&q=80"
+          alt="User">
+        <div class="user-info">
+          <span class="name">Alexandra D.</span>
+          <span class="status">Premium Member</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Top Navigation -->
+      <header class="top-bar glass" style="border:none; background:none; box-shadow:none; padding: 0;">
+        <div class="greeting">
+          <h1>Good Morning, Alexandra</h1>
+          <p>Your mind is a sky, let thoughts float like clouds.</p>
+        </div>
+        <div class="actions">
+          <button class="glass-btn icon-btn theme-toggle" title="Toggle Theme"><i class="ph ph-moon"></i></button>
+          <button class="glass-btn icon-btn"><i class="ph ph-bell"></i></button>
+          <button class="glass-btn icon-btn"><i class="ph ph-magnifying-glass"></i></button>
+        </div>
+      </header>
+
+      <!-- Dashboard Grid -->
+      <div class="dashboard-grid">
+
+        <!-- Focus Timer Card -->
+        <div class="card glass focus-card">
+          <div class="card-header">
+            <h2>Deep Focus</h2>
+            <button class="more-btn"><i class="ph ph-dots-three-circle"></i></button>
+          </div>
+          <div class="progress-ring-container">
+            <svg class="progress-ring" viewBox="0 0 120 120">
+              <circle class="progress-ring__bg" cx="60" cy="60" r="54" fill="transparent" />
+              <circle class="progress-ring__circle" stroke-dasharray="339.29" stroke-dashoffset="0" cx="60" cy="60"
+                r="54" fill="transparent" />
+            </svg>
+            <div class="timer">25:00</div>
+          </div>
+          <div class="task-info">
+            <h3>Project Flow</h3>
+            <p>Next: Design System Review</p>
+          </div>
+          <button class="primary-btn action-btn">Start Session</button>
+        </div>
+
+        <!-- Weekly Stats Card -->
+        <div class="card glass stats-card">
+          <div class="card-header">
+            <h3>Mindfulness</h3>
+            <span style="font-size: 0.8rem; color: var(--text-secondary);">This Week</span>
+          </div>
+          <div class="bar-chart">
+            <div class="bar" style="height: 40%"></div>
+            <div class="bar" style="height: 60%"></div>
+            <div class="bar" style="height: 45%"></div>
+            <div class="bar active" style="height: 85%"></div>
+            <div class="bar" style="height: 70%"></div>
+            <div class="bar" style="height: 50%"></div>
+            <div class="bar" style="height: 65%"></div>
+          </div>
+          <div
+            style="margin-top: 20px; display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-secondary);">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+        </div>
+
+        <!-- Journal Card -->
+        <div class="card glass journal-card">
+          <div class="card-header">
+            <h3>Daily Intention</h3>
+          </div>
+          <div class="journal-content">
+            <div class="quote-container">
+              <p class="quote">"Peace comes from within. Do not seek it without."</p>
+              <span class="quote-author">— Buddha</span>
+            </div>
+            <div class="entry-box">
+              <input type="text" placeholder="I am grateful for..." />
+              <button class="save-btn"><i class="ph ph-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audio Player Card -->
+        <div class="card glass audio-card">
+          <div class="album-art">
+            <i class="ph ph-waves"></i>
+            <!-- Visualizer Bars (CSS Animation) -->
+          </div>
+          <div class="player-controls">
+            <div class="song-info">
+              <h4>Forest Rain</h4>
+              <p>Nature Sounds • 12 mins</p>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+            <div class="control-btns">
+              <button class="ctrl-btn"><i class="ph ph-shuffle"></i></button>
+              <button class="ctrl-btn"><i class="ph ph-skip-back-fill"></i></button>
+              <button class="ctrl-btn play play-btn"><i class="ph ph-play-fill"></i></button>
+              <button class="ctrl-btn"><i class="ph ph-skip-forward-fill"></i></button>
+              <button class="ctrl-btn"><i class="ph ph-repeat"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- End Grid -->
+
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

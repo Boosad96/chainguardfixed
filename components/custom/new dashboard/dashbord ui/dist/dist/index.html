@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Fonts: Outfit for a clean, modern feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <title>Zen Dashboard</title>
+  <script type="module" crossorigin src="/assets/index-BNzibBlJ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DSjG12c0.css">
+</head>
+
+<body>
+  <!-- Background Birds Layer -->
+  <canvas id="bird-canvas"></canvas>
+
+  <div class="app-container">
+
+    <!-- Sidebar -->
+    <nav class="sidebar glass">
+      <div class="logo">
+        <i class="ph ph-plant"></i>
+        <span>Zenith</span>
+      </div>
+      <ul class="nav-links">
+        <li class="active"><a href="#"><i class="ph ph-squares-four"></i><span>Home</span></a></li>
+        <li><a href="#"><i class="ph ph-check-circle"></i><span>Focus</span></a></li>
+        <li><a href="#"><i class="ph ph-chart-bar-horizontal"></i><span>Insights</span></a></li>
+        <li><a href="#"><i class="ph ph-book-open"></i><span>Journal</span></a></li>
+        <li><a href="#"><i class="ph ph-gear"></i><span>Settings</span></a></li>
+      </ul>
+      <div class="user-profile">
+        <img src="https://ui-avatars.com/api/?name=Alex+D&background=E0E8E6&color=4A5D58" alt="User">
+        <div class="user-info">
+          <span class="name">Alex D.</span>
+          <span class="status">Mindful</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Top Bar -->
+      <header class="top-bar glass">
+        <div class="greeting">
+          <h1>Good Morning</h1>
+          <p>Ready to find your flow?</p>
+        </div>
+        <div class="actions">
+          <button class="icon-btn glass-btn"><i class="ph ph-bell"></i></button>
+          <button class="icon-btn glass-btn"><i class="ph ph-magnifying-glass"></i></button>
+        </div>
+      </header>
+
+      <!-- Dashboard Grid -->
+      <div class="dashboard-grid">
+
+        <!-- Focus Card -->
+        <div class="card glass focus-card">
+          <div class="card-header">
+            <h2>Daily Focus</h2>
+            <button class="more-btn"><i class="ph ph-dots-three"></i></button>
+          </div>
+          <div class="focus-content">
+            <div class="progress-ring-container">
+              <svg class="progress-ring" width="120" height="120">
+                <circle class="progress-ring__circle" stroke="white" stroke-width="8" fill="transparent" r="52" cx="60"
+                  cy="60" />
+              </svg>
+              <div class="timer">25:00</div>
+            </div>
+            <div class="task-info">
+              <h3>Deep Work</h3>
+              <p>Project Planning Phase</p>
+              <button class="action-btn">Start</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Card -->
+        <div class="card glass stats-card">
+          <h3>Weekly Balance</h3>
+          <div class="chart-placeholder">
+            <!-- Simple CSS Bar Chart -->
+            <div class="bar-chart">
+              <div class="bar" style="height: 60%"></div>
+              <div class="bar" style="height: 80%"></div>
+              <div class="bar" style="height: 45%"></div>
+              <div class="bar" style="height: 90%"></div>
+              <div class="bar active" style="height: 75%"></div>
+            </div>
+          </div>
+          <p class="stats-footer">You're more consistent this week.</p>
+        </div>
+
+        <!-- Quote / Journal Card -->
+        <div class="card glass journal-card">
+          <div class="card-header">
+            <h3>Reflection</h3>
+          </div>
+          <div class="journal-entry">
+            <p class="quote">"Quiet the mind, and the soul will speak."</p>
+            <div class="entry-input">
+              <input type="text" placeholder="One thing I'm grateful for..." />
+              <button class="send-btn"><i class="ph ph-paper-plane-right"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nature Sounds / Audio -->
+        <div class="card glass audio-card">
+          <div class="audio-control">
+            <div class="icon-wrapper">
+              <i class="ph ph-waves"></i>
+            </div>
+            <div class="audio-info">
+              <span>Ocean Breeze</span>
+              <div class="slider">
+                <div class="fill" style="width: 40%"></div>
+              </div>
+            </div>
+            <button class="play-btn"><i class="ph ph-play-circle circle-icon"></i></button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Decorative Elements for Perching -->
+      <div id="perch-sidebar" class="perch-point"
+        style="position:absolute; top: 100px; left: 240px; width: 10px; height: 10px;"></div>
+
+    </main>
+  </div>
+</body>
+
+</html>

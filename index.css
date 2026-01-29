@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ChainGuard Dark Theme - Zen Mode */
+    --background: 220 25% 4%;
+    --foreground: 210 20% 96%;
+    --card: 220 20% 6%;
+    --card-foreground: 210 20% 96%;
+    --popover: 220 20% 6%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 15% 12%;
+    --secondary-foreground: 210 20% 96%;
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 10% 55%;
+    --accent: 210 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 15%;
+    --input: 220 15% 12%;
+    --ring: 210 100% 50%;
+    --radius: 0.75rem;
+
+    /* Custom colors for risk levels */
+    --risk-low: 150 80% 45%;
+    --risk-medium: 38 92% 50%;
+    --risk-high: 0 84% 60%;
+    --risk-critical: 0 90% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+
+  /* Zen Background */
+  .zen-bg {
+    @apply fixed inset-0 -z-50 overflow-hidden bg-background;
+  }
+
+  .zen-blob {
+    @apply absolute blur-[100px] opacity-30 rounded-full animate-blob-bounce mix-blend-screen;
+  }
+
+  /* Glass Cards */
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-xl border border-white/5 shadow-xl transition-all duration-300;
+  }
+
+  /* Input Glow */
+  .input-glow:focus-within {
+    box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.3);
+    @apply border-primary/50;
+  }
+
+  /* Soft Buttons */
+  .btn-soft {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 active:scale-[0.98];
+  }
+
+  /* Animations */
+  @keyframes blob-bounce {
+
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+      transform: translate(30px, -30px) scale(1.05);
+    }
+
+    66% {
+      transform: translate(-30px, 15px) scale(0.98);
+    }
+  }
+
+  .animate-blob-bounce {
+    animation: blob-bounce 40s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  .animate-float {
+    animation: float 8s ease-in-out infinite;
+  }
+
+  /* Pulse Animations - Gentler */
+  @keyframes pulse-green {
+
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.1);
+    }
+
+    50% {
+      box-shadow: 0 0 10px 0 rgba(74, 222, 128, 0.2);
+    }
+  }
+
+  @keyframes pulse-yellow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.1);
+    }
+
+    50% {
+      box-shadow: 0 0 10px 0 rgba(250, 204, 21, 0.2);
+    }
+  }
+
+  @keyframes pulse-red {
+
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.1);
+    }
+
+    50% {
+      box-shadow: 0 0 10px 0 rgba(244, 63, 94, 0.2);
+    }
+  }
+
+  .animate-pulse-green {
+    animation: pulse-green 4s ease-in-out infinite;
+  }
+
+  .animate-pulse-yellow {
+    animation: pulse-yellow 4s ease-in-out infinite;
+  }
+
+  .animate-pulse-red {
+    animation: pulse-red 4s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-500;
+  }
+
+  .delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .delay-500 {
+    animation-delay: 500ms;
+  }
+
+  .delay-1000 {
+    animation-delay: 1000ms;
+  }
+
+  .delay-1500 {
+    animation-delay: 1500ms;
+  }
+
+  .delay-2000 {
+    animation-delay: 2000ms;
+  }
+
+  .delay-3000 {
+    animation-delay: 3000ms;
+  }
+
+  .delay-4000 {
+    animation-delay: 4000ms;
+  }
+
+  .duration-2000 {
+    animation-duration: 2000ms;
+  }
+}
